@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Global Cost of War</title>
+    <link rel="stylesheet" href="./styles.css?version=20261209-oil-spacing" />
+    <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script defer src="./js/oil-data.js"></script>
+    <script defer src="./js/oil-chart.js?version=20261209-oil-spacing"></script>
+    <script defer src="./js/oil-app.js?version=20261209-oil-spacing"></script>
+    <script defer src="./js/military-data.js"></script>
+    <script defer src="./js/military-chart.js?version=20261209-flicker-fix"></script>
+    <script defer src="./js/military-app-v2.js?version=20261209-flicker-fix"></script>
+  </head>
+  <body>
+    <main class="combined-page">
+      <h1 class="article-title">The Global Cost of War</h1>
+
+      <section class="oil-market-context" aria-label="Oil market context">
+        <p>In the last 5 years, multiple global conflicts have escalated to the point of war in the Middle East and Eastern Europe. By the end of 2021, the global economy had finally started to bounce back after the economic effects of the COVID-19 pandemic. However, only a few months later, Russia launched its full-scale invasion of Ukraine in February 2022. Russia is one of the world’s largest oil producers and exporters, so the invasion and the sanctions that followed quickly created uncertainty in global energy markets. Oil prices rose sharply as governments, businesses, and consumers worried that Russian supply could be disrupted. Most Americans quickly noticed the effects, watching gas prices climb to new highs every week. But higher oil prices did not just affect the price at the pump, they also increased transportation, food, manufacturing, and heating costs around the world.</p>
+
+        <p>The pressure on the oil market returned in another form after Hamas attacked Israel on October 7, 2023, beginning the current war between Israel and Hamas. Although Israel and Gaza are not major oil producers, the conflict raised fears that fighting could spread across the wider Middle East, a region responsible for a large share of the world’s oil production and shipping routes. As a result, oil prices continued to respond not only to production levels and economic demand, but also to major political events. The visualization below follows these changes over time, showing how the price of oil shifted as the world entered an era of war, instability, and uncertainty.</p>
+
+        <p>In December 2021 in the United States, the average import cost of a barrel of oil was $68.22 per barrel. The barrel of oil represents how much oil could be imported holding that price constant. Move the slider along the timeline to see how much oil could be purchased at that given time for $68.22.</p>
+      </section>
+
+      <section
+        class="oil-visualization-section"
+        aria-label="Interactive oil barrel visualization"
+      >
+        <div class="oil-visualization">
+          <div id="chart"></div>
+
+          <p id="selected-month" class="selected-month" aria-live="polite"></p>
+
+          <div class="timeline-control">
+            <div id="timeline" aria-label="Monthly oil price selector"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="military-economy-introduction" aria-label="About the military economy visualization">
+        <p>Oil prices are only one way that conflicts can affect the rest of the world. Another major effect is the amount of money countries spend on their militaries. When conflict becomes more serious, governments are often forced to decide whether to spend more on defense, even if doing so puts pressure on other parts of their economy. Russia’s invasion of Ukraine made this especially clear across Europe. Countries near Russia, such as Poland and the Baltic states, saw the war as an immediate threat and began increasing their military budgets. Larger countries throughout Europe also announced plans to strengthen their armed forces and reduce their dependence on outside protection.</p>
+
+        <p>The war has also had a major effect on the economies of the countries directly involved. Russia has spent heavily to support its invasion, while Ukraine has had to dedicate an enormous part of its national resources to defending itself. In the Middle East, the war between Israel and Hamas has added another source of instability, leading Israel to increase spending on military operations, equipment, and defense systems. These decisions can strengthen a country’s security, but they can also make it harder to fund public programs, infrastructure, education, or other long-term needs.</p>
+
+        <p>The visualization below compares military spending and economic measures across countries and regions over time. It shows that the cost of conflict is not limited to the battlefield. It also changes the way countries prioritize their money and plan for the future.</p>
+      </section>
+
+      <section class="military-visualization-section" aria-label="Military and economy histogram">
+        <div class="us-military-histogram">
+          <span id="military-histogram-scope-label" hidden></span>
+
+          <div class="metric-toolbar">
+            <label class="metric-picker scope-picker" for="military-histogram-scope">
+              <span class="metric-picker-label">Country or region</span>
+              <select id="military-histogram-scope" name="scope">
+                <option value="">Loading countries…</option>
+              </select>
+            </label>
+
+            <label class="metric-picker" for="military-histogram-metric">
+              <span class="metric-picker-label">View</span>
+              <select id="military-histogram-metric" name="metric">
+                <option value="militarySpending">Military spending</option>
+                <option value="gdp">GDP</option>
+                <option value="gdpPerCapita">GDP per capita</option>
+                <option value="militarySpendingPerCapita">
+                  Military spending per capita
+                </option>
+                <option value="militarySpendingPctGdp">
+                  Military spending as a percentage of GDP
+                </option>
+                <option value="population">Population</option>
+                <option value="populationGrowthRate">Population growth rate</option>
+                <option value="inflationRate">Inflation rate</option>
+              </select>
+            </label>
+
+            <label
+              id="military-histogram-inflation-adjustment-label"
+              class="inflation-toggle"
+              for="military-histogram-inflation-adjustment"
+            >
+              <input
+                id="military-histogram-inflation-adjustment"
+                name="adjust-for-inflation"
+                type="checkbox"
+              />
+              <span>Adjust for inflation</span>
+            </label>
+          </div>
+
+          <div class="metric-summary" aria-live="polite">
+            <span id="military-histogram-selected-year" class="summary-year"></span>
+            <strong id="military-histogram-selected-value" class="summary-value"></strong>
+            <span id="military-histogram-selected-label" class="summary-label"></span>
+          </div>
+
+          <div class="histogram-chart-scroll" aria-label="Scrollable chart area">
+            <div class="chart-frame">
+              <div id="military-histogram-chart"></div>
+              <div
+                id="military-histogram-tooltip"
+                class="histogram-tooltip"
+                role="tooltip"
+                aria-hidden="true"
+                hidden
+              >
+                <strong class="histogram-tooltip-year"></strong>
+                <span class="histogram-tooltip-value"></span>
+                <span class="histogram-tooltip-detail"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="future-context" aria-label="Looking ahead">
+        <p>On February 28, 2026, the United States and Israel launched Operation Epic Fury, a series of military strikes on Iran. These attacks sparked the current war in Iran which no doubt will become another important turning point in these data. Iran’s location near the Strait of Hormuz, a major route for global energy supplies, means that disruptions or uncertainty could affect oil prices far beyond the Middle East. As new data becomes available, it will show the effect of this conflict on oil markets and military spending, answering the broader question of how much citizens around the globe are really paying to fight these wars.</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+

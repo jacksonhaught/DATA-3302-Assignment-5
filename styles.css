@@ -1,0 +1,546 @@
+/* Shared page layout */
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  background: #ffffff;
+}
+
+.combined-page {
+  display: grid;
+  gap: 36px;
+  width: 100%;
+  max-width: 976px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.article-title {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  color: #181b1e;
+  font-size: 48px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Oil-market narrative */
+.oil-market-context {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  color: #353d44;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.oil-market-context p {
+  margin: 0;
+  text-indent: 0;
+}
+
+.oil-market-context p + p {
+  margin-top: 1.5em;
+}
+
+/* Oil barrel visualization */
+.oil-visualization-section {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.oil-visualization {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 900px);
+}
+
+#chart {
+  width: min(100%, 430px);
+}
+
+#chart.has-overflow {
+  width: min(100%, 700px);
+}
+
+#chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.selected-month {
+  margin: 4px 0 0;
+  color: #353d44;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.oil-label-text {
+  fill: #181b1e;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.timeline-control {
+  width: min(100%, 860px);
+  margin-top: 8px;
+}
+
+#timeline {
+  width: 100%;
+}
+
+#timeline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.timeline-baseline,
+.timeline-tick {
+  stroke: #9a2d22;
+  stroke-width: 1;
+}
+
+.timeline-year-label {
+  fill: #353d44;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.timeline-event-marker {
+  stroke: #353d44;
+  stroke-dasharray: 3 3;
+  stroke-width: 1.25;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.timeline-event-label {
+  fill: #353d44;
+  font-size: 9px;
+  font-weight: 800;
+  paint-order: stroke;
+  pointer-events: none;
+  stroke: #ffffff;
+  stroke-linejoin: round;
+  stroke-width: 3px;
+}
+
+.timeline-selector {
+  pointer-events: none;
+  stroke: #111315;
+  stroke-width: 2;
+}
+
+.timeline-interaction {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.timeline-selector-hit {
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* Text between the two visualizations */
+.military-economy-introduction {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid #d9dddf;
+}
+
+.military-economy-introduction p {
+  width: 100%;
+  margin: 0;
+  color: #353d44;
+  font-size: 16px;
+  line-height: 1.5;
+  text-indent: 0;
+}
+
+.military-economy-introduction p + p {
+  margin-top: 1.5em;
+}
+
+/* Military and economy histogram */
+.military-visualization-section {
+  width: min(100%, 920px);
+  margin: -20px auto 0;
+}
+
+/* Closing context */
+.future-context {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding-top: 0;
+  color: #353d44;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.future-context p {
+  margin: 0;
+  text-indent: 0;
+}
+
+.us-military-histogram {
+  --bar-color: #bf392a;
+  --bar-dark: #9a2d22;
+  --ink: #181b1e;
+  --muted-ink: #353d44;
+  --muted: #69737c;
+  --line: #d9dddf;
+  --panel: #f6f7f7;
+  width: 100%;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.us-military-histogram *,
+.us-military-histogram *::before,
+.us-military-histogram *::after {
+  box-sizing: border-box;
+}
+
+.us-military-histogram .metric-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.us-military-histogram .metric-picker {
+  display: grid;
+  gap: 6px;
+}
+
+.us-military-histogram .metric-picker-label {
+  color: var(--muted-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.us-military-histogram .metric-picker select {
+  min-width: min(100%, 374px);
+  max-width: 100%;
+  min-height: 42px;
+  padding: 9px 38px 9px 12px;
+  appearance: auto;
+  border: 1.5px solid var(--bar-dark);
+  border-radius: 4px;
+  outline-offset: 3px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.us-military-histogram .scope-picker select {
+  min-width: min(100%, 308px);
+}
+
+.us-military-histogram .metric-picker select:focus-visible {
+  outline: 3px solid rgb(191 57 42 / 45%);
+}
+
+.us-military-histogram .inflation-toggle {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  min-height: 42px;
+  margin: 0;
+  position: relative;
+  top: 10px;
+  color: var(--muted-ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.us-military-histogram .inflation-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--bar-dark);
+  cursor: pointer;
+}
+
+.us-military-histogram .inflation-toggle.is-disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.us-military-histogram .inflation-toggle input:disabled {
+  cursor: not-allowed;
+}
+
+.us-military-histogram .inflation-toggle input:focus-visible {
+  outline: 3px solid rgb(191 57 42 / 45%);
+  outline-offset: 3px;
+}
+
+.us-military-histogram .metric-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 10px;
+  min-height: 58px;
+  margin: 0 0 12px;
+  padding: 11px 14px 12px;
+  border-left: 5px solid var(--bar-color);
+  background: var(--panel);
+}
+
+.us-military-histogram .summary-year {
+  color: var(--bar-dark);
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.us-military-histogram .summary-value {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(23px, 4.5vw, 31px);
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.us-military-histogram .summary-label {
+  color: var(--muted-ink);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.us-military-histogram .histogram-chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.us-military-histogram .chart-frame {
+  position: relative;
+  min-width: 680px;
+  overflow: visible;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.us-military-histogram #military-histogram-chart {
+  width: 100%;
+}
+
+.us-military-histogram #military-histogram-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.us-military-histogram .histogram-grid line {
+  stroke: #e3e6e8;
+  stroke-width: 1;
+}
+
+.us-military-histogram .histogram-grid .domain,
+.us-military-histogram .histogram-grid text {
+  display: none;
+}
+
+.us-military-histogram .histogram-axis path,
+.us-military-histogram .histogram-axis line {
+  stroke: #69737c;
+}
+
+.us-military-histogram .histogram-axis text {
+  fill: #353d44;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.us-military-histogram .histogram-y-label,
+.us-military-histogram .histogram-x-label {
+  fill: #353d44;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.us-military-histogram .histogram-zero-line {
+  stroke: #69737c;
+  stroke-width: 1.25;
+}
+
+.us-military-histogram .histogram-empty-state {
+  fill: #69737c;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.us-military-histogram .histogram-bar {
+  fill: var(--bar-color);
+  stroke: var(--bar-dark);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 120ms ease;
+}
+
+.us-military-histogram .histogram-bar:hover,
+.us-military-histogram .histogram-bar:focus {
+  fill: var(--bar-dark);
+  outline: none;
+}
+
+.us-military-histogram .histogram-bar.is-selected {
+  fill: var(--bar-dark);
+  stroke: #5e1d16;
+  stroke-width: 2;
+}
+
+.us-military-histogram .histogram-bar:focus-visible {
+  stroke: #101214;
+  stroke-width: 3;
+}
+
+.us-military-histogram .histogram-selected-marker {
+  fill: var(--bar-dark);
+}
+
+.us-military-histogram .histogram-selected-marker-text {
+  fill: var(--bar-dark);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 850;
+  text-anchor: middle;
+}
+
+.us-military-histogram .histogram-tooltip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  min-width: 116px;
+  padding: 8px 10px;
+  transform: translate(-50%, -100%);
+  border: 1px solid #101214;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 3px 11px rgb(24 27 30 / 16%);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.us-military-histogram .histogram-tooltip strong {
+  color: var(--bar-dark);
+  font-weight: 850;
+}
+
+.us-military-histogram .histogram-tooltip-value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.us-military-histogram .histogram-tooltip-detail {
+  color: var(--muted-ink);
+  font-size: 11px;
+}
+
+.us-military-histogram .metric-note {
+  min-height: 20px;
+  margin: 13px 0 0;
+  color: var(--muted-ink);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.us-military-histogram .metric-note:empty {
+  display: none;
+}
+
+.us-military-histogram .histogram-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .combined-page {
+    gap: 28px;
+    padding: 20px;
+  }
+
+  .timeline-control {
+    margin-top: 8px;
+  }
+
+  .timeline-year-label {
+    font-size: 10px;
+  }
+
+  .timeline-event-label {
+    font-size: 8px;
+  }
+
+  .military-economy-introduction {
+    padding-top: 28px;
+  }
+
+  .us-military-histogram .metric-picker,
+  .us-military-histogram .metric-picker select,
+  .us-military-histogram .inflation-toggle {
+    width: 100%;
+  }
+
+  .us-military-histogram .metric-summary {
+    min-height: 66px;
+  }
+}
+
+
+
+
+
+
+
+
